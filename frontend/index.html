@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Phone-Recommendation</h1>
+        <p>Tìm kiếm điện thoại theo yêu cầu</p>
+      </div>
+
+      <div class="sidebar-actions">
+        <button class="new-btn" id="newBtn" type="button">Tìm kiếm mới</button>
+        <button class="clear-history-btn" id="clearHistoryBtn" type="button" title="Xóa toàn bộ lịch sử">×</button>
+      </div>
+
+      <div class="history" id="history"></div>
+    </aside>
+
+    <main class="main">
+      <div class="wrap">
+        <header class="header">
+          <h2>Vui lòng nhập yêu cầu</h2>
+          <div class="status" id="status">Backend: chưa kiểm tra</div>
+        </header>
+
+        <section class="search-box">
+          <form id="form">
+            <label for="query">Nhập mô tả</label>
+            <textarea id="query" placeholder="Ví dụ: Tôi cần điện thoại pin khỏe, giá rẻ dưới 7 triệu,..." autocomplete="off"></textarea>
+            <div class="form-row">
+              <div class="hint" id="hint">Nhấn Enter để tìm, Shift + Enter để xuống dòng.</div>
+              <div class="actions">
+                <button class="btn btn-secondary" id="clearInputBtn" type="button">Xóa</button>
+                <button class="btn btn-primary" id="submitBtn" type="submit">Tìm kiếm</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+
+
+        <section class="results-box">
+          <div class="results-head">
+            <h3>Danh sách sản phẩm phù hợp</h3>
+            <div class="count" id="count">Chưa có kết quả</div>
+          </div>
+          <div class="results" id="results"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

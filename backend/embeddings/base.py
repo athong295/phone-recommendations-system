@@ -1,0 +1,31 @@
+from pydantic import BaseModel, Field, field_validator
+
+class EmbeddingConfig(BaseModel):
+    name: str = Field(..., description="The name of the SentenceTransformer model")
+
+    @field_validator("name")
+    @classmethod
+    def check_model_name(cls, value: str) -> str:
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("Model name must be a non-empty string")
+        return value
+
+class BaseEmbedding():
+    name: str
+
+    def __init__(self, name: str):
+        super().__init__()
+        self.name = name
+
+    def encode(self, text: str):
+        raise NotImplementedError("The encode method must be implemented by subclasses")
+
+
+class APIBaseEmbedding(BaseEmbedding):
+    baseUrl: str
+    apiKey: str
+
+    def __init__(self, name: str = None, baseUrl: str = None, apiKey: str = None):
+        super().__init__(name)
+        self.baseUrl = baseUrl
+        self.apiKey = apiKey
